@@ -1,0 +1,283 @@
+@import 'tailwindcss';
+
+/*
+ * Design system heredado de pxsol-home-mkt-division (DS comercial PXSOL).
+ * Tokens y motion idénticos para que toda presentación comercial se sienta
+ * parte de la misma familia visual.
+ */
+@theme {
+  --color-bg: #fafaf8;
+  --color-card: #ffffff;
+  --color-border: #ebebeb;
+  --color-border-strong: #d9d9d6;
+  --color-ink: #000017; /* ink navy — nunca #000 puro */
+  --color-ink-soft: #555555;
+  --color-ink-mute: #999999;
+  --color-pill: #f3f3f1;
+  --color-surface-hover: #f7f7f5;
+
+  --color-brand: #d20a11; /* rojo de marca PXSOL — CTA, acento */
+  --color-brand-hover: #b3090f;
+  --color-brand-text: #d20a11;
+  --color-brand-soft: #fce2e3;
+  --color-cool: #2a6fdb;
+  --color-cool-soft: #d6efff;
+  --color-green: #1f8a5b;
+  --color-green-soft: #e4f4ec;
+  --color-amber: #f1c200;
+  --color-amber-soft: #fdf6d9;
+
+  --color-destructive: #d4183d;
+  --color-destructive-soft: #fce8ed;
+
+  --font-heading: 'Work Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 23, 0.05), 0 10px 30px rgba(0, 0, 23, 0.07);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 23, 0.12);
+  --shadow-float: 0 22px 50px rgba(0, 0, 23, 0.18);
+
+  --radius-card: 14px;
+  --radius-modal: 16px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(ellipse at 15% 20%, #fce2e3 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 10%, #d6e8f7 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 80%, #e8f0e8 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-weight: 500;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+}
+
+@utility hp-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand-text);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+@utility hp-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@utility hp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-pill);
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 99px;
+  padding: 4px 10px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Motion (mismo lenguaje que la maqueta comercial) ---------- */
+
+.hp-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.85, 0.25, 1),
+    transform 0.7s cubic-bezier(0.22, 0.85, 0.25, 1);
+  transition-delay: var(--hp-delay, 0s);
+  will-change: opacity, transform;
+}
+.hp-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.hp-reveal-left {
+  transform: translateX(-32px);
+}
+.hp-reveal-right {
+  transform: translateX(32px);
+}
+.hp-reveal-scale {
+  transform: scale(0.94);
+}
+.hp-reveal-left.is-visible,
+.hp-reveal-right.is-visible,
+.hp-reveal-scale.is-visible {
+  transform: none;
+}
+
+@keyframes hp-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hp-stagger > * {
+  opacity: 0;
+  animation: hp-rise-in 0.7s cubic-bezier(0.22, 0.85, 0.25, 1) both;
+  animation-delay: var(--hp-delay, 0s);
+}
+.hp-stagger > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.hp-stagger > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.hp-stagger > *:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.hp-stagger > *:nth-child(4) {
+  animation-delay: 0.42s;
+}
+.hp-stagger > *:nth-child(5) {
+  animation-delay: 0.55s;
+}
+
+@keyframes hp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.hp-float {
+  animation: hp-float 5s ease-in-out infinite;
+}
+.hp-float-slow {
+  animation: hp-float 7s ease-in-out infinite;
+}
+
+.hp-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.85, 0.25, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 0.85, 0.25, 1);
+}
+.hp-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.hp-arrow {
+  transition: transform 0.25s ease;
+}
+.group:hover .hp-arrow {
+  transform: translateX(3px);
+}
+
+/* Entrada de cada diapositiva del deck */
+@keyframes deck-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.deck-in {
+  animation: deck-in 0.45s cubic-bezier(0.22, 0.85, 0.25, 1) both;
+}
+
+@keyframes hp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.hp-pulse {
+  animation: hp-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-reveal,
+  .hp-reveal-left,
+  .hp-reveal-right,
+  .hp-reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hp-stagger > * {
+    opacity: 1;
+    animation: none;
+  }
+  .hp-float,
+  .hp-float-slow,
+  .hp-pulse {
+    animation: none;
+  }
+  .hp-lift:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9d6;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
